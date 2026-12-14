@@ -1,0 +1,66 @@
+{%- comment -%}
+Skill pop-up: a centred modal over a blurred page. assets/js/skills-map.js
+opens it when any [data-skill-id] button is clicked, filling it from the
+matching <template> below. Include once per page, after the map/matrix; it
+also loads the script.
+
+Param: all_link=true adds an "All skills" link (used on the home page).
+{%- endcomment -%}
+{%- assign skills_data = site.data.skills -%}
+<dialog class="skill-dialog" data-skill-dialog aria-labelledby="skill-dialog-title">
+    <div class="skill-dialog__panel">
+        <button type="button" class="skill-dialog__close" data-skill-dialog-close>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            <span class="visually-hidden">Close</span>
+        </button>
+        <div data-skill-dialog-body></div>
+        {% if include.all_link %}
+            <a class="skill-dialog__more" href="/skills/">ALL SKILLS &rarr;</a>
+        {% endif %}
+    </div>
+</dialog>
+
+{% for skill in skills_data.skills %}
+    {% assign group = skills_data.groups | where: "id", skill.group | first %}
+    {% assign level = skills_data.levels | where: "level", skill.level | first %}
+    {% capture evidence %}
+        {% for ref in skill.used_in %}
+            {% assign ref_path = "_projects/" | append: ref | append: "/index.md" %}
+            {% assign doc = site.projects | where: "relative_path", ref_path | first %}
+            {% assign kind = "Project" %}
+            {% unless doc %}
+                {% assign ref_url = "/experience/" | append: ref | append: "/" %}
+                {% assign doc = site.pages | where: "url", ref_url | first %}
+                {% assign kind = "Experience" %}
+            {% endunless %}
+            {% if doc %}
+                <li><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a> <span class="skill-dialog__kind">{{ kind }}</span></li>
+            {% endif %}
+        {% endfor %}
+    {% endcapture %}
+    {% assign evidence = evidence | strip %}
+    <template data-skill-detail="{{ skill.name | slugify }}">
+        <p class="skill-dialog__discipline" style="--c: {{ group.color }}"><span class="skill-dot" aria-hidden="true"></span>{{ group.name }}</p>
+        <h2 class="skill-dialog__title" id="skill-dialog-title">{{ skill.name }}</h2>
+        <div class="skill-dialog__level" style="--c: {{ group.color }}">
+            <span class="skill-meter" aria-hidden="true">{% for i in (1..4) %}<span{% if i <= skill.level %} class="is-on"{% endif %}></span>{% endfor %}</span>
+            <span><strong>Level {{ skill.level }} &middot; {{ level.name }}</strong> <span class="skill-dialog__meaning">{{ level.meaning }}</span></span>
+        </div>
+        {% if skill.learning %}<p class="skill-dialog__learning">Currently learning</p>{% endif %}
+        {% if skill.summary %}<p class="skill-dialog__summary">{{ skill.summary }}</p>{% endif %}
+        {% if evidence != "" %}
+            <h3 class="skill-dialog__heading">Used in</h3>
+            <ul class="skill-dialog__evidence">{{ evidence }}</ul>
+        {% endif %}
+        {% if skill.also.size > 0 %}
+            <p class="skill-dialog__also">Also counts towards
+                {% for id in skill.also %}
+                    {% assign also_group = skills_data.groups | where: "id", id | first %}
+                    <span style="--c: {{ also_group.color }}"><span class="skill-dot" aria-hidden="true"></span>{{ also_group.name }}</span>{% unless forloop.last %},{% endunless %}
+                {% endfor %}
+            </p>
+        {% endif %}
+    </template>
+{% endfor %}
+
+<script src="/assets/js/skills-map.js" defer></script>

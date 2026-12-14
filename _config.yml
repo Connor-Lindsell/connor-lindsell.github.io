@@ -49,63 +49,6 @@ external-links:    # input only your own url slug. The icons with missing entrie
   bluesky:           # https://bsky.app/profile/{your url slug} 
   
 
-# Skills Section - Add the list of your Skills by categories/tools. The indentation for each level needs to be precise. 
-skills:
-  - category: Mechanical Design and CAD
-    tools:
-    - Autodesk Inventor
-    - SolidWorks
-    - Fusion 360
-    - 3D part and assembly modelling
-    - Engineering drawings
-    - GD&T and tolerance stack up awareness
-    - Design iteration and concept development
-  - category: Robotics and Intelligent Systems
-    tools:
-    - ROS 2
-    - C++
-    - Python
-    - MoveIt 2
-    - Open CV 
-    - Pytorch
-    - Tensorflow
-    - Reinforcement Learning (RL)
-    - Learning from Demonstration (LfD)
-    - Arduino / Raspberry Pi
-    - Motor, actuator and sensor integration
-    - Cable routing and hardware packaging
-    - Robotic Actuation/Gearbox Mech Design
-    - ROS 1 Fundamentals 
-  - category: Manufacturing and Prototyping
-    tools:
-    - Design for Manufacturing (DFM)
-    - Design for Assembly (DFA)
-    - FDM additive manufacturing
-    - Sheet metal fabrication
-    - Laser cutting
-    - Hands-on assembly and workshop prototyping
-    - BOM and component selection awareness
-  - category: Simulation, Testing and Validation
-    tools:
-    - Autodesk Inventor Nastran
-    - Ansys Fluent CFD
-    - SolidWorks Flow Simulation
-    - Topology Optimisation 
-    - Mechanical testing and Experimental Validation
-    - Test data interpretation
-    - Design improvements from evidence
-    - Root cause analysis
-  - category: Engineering Practice and Product Development
-    tools:
-    - Cross-functional engineering collaboration
-    - Supplier and manufacturing communication
-    - Technical documentation
-    - ISO fits and tolerances
-    - DFMEA / PFMEA
-    - Reliability and serviceability awareness
-    - GitHub version control
-
-
 # Contact Form Setup. Setup an account and copy over the key. When someone fills out the form, it will be received in your email.
 # TODO(Connor): replace with your 8-character Formspree form id from formspree.io
 formspree-key: YOUR_FORM_ID

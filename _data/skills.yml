@@ -1,0 +1,276 @@
+# Skills: drives the skills map on the home page and on /skills/, the level
+# matrix on /skills/, and the pop-up that opens when any skill is clicked.
+#
+# DRAFT (2026-12-14). Levels, one-liners and links were drafted from the
+# project pages and the Capral reflection; Connor to correct before this ships.
+# "# ?" marks entries with no clear evidence on the site. Those have no
+# one-liner yet, so their pop-up shows only the level until one is written.
+#
+# levels : what each level means. Shown in the legend, the matrix columns and
+#          every pop-up; dot size on the map encodes it.
+# groups : discipline colour groups, in the order the map's hubs sit round the
+#          ring. The six colours were validated together (every pair stays
+#          distinguishable with colour-blindness, on the site's dark surface);
+#          changing one means re-validating the set, not eyeballing it.
+# skills :
+#   name     : label everywhere. Also the pop-up id (slugified), so keep names unique.
+#   group    : primary discipline, a groups[].id. Sets the colour.
+#   level    : 1-4, see levels.
+#   learning : true while currently learning it. Drawn hollow / dashed.
+#   also     : optional secondary disciplines. Adds a dashed link on the map, so
+#              the skill settles between hubs.
+#   summary  : one line, first person implied: how the skill has been used.
+#   used_in  : project folder names under _projects/ (e.g. wordlebot), or
+#              experience page names under experience/ (e.g. capral-aluminium).
+#              Rendered as links in the pop-up; unknown names are skipped.
+
+levels:
+  - { level: 1, name: "Familiar",   meaning: "Coursework or tutorials" }
+  - { level: 2, name: "Applied",    meaning: "Used on a project" }
+  - { level: 3, name: "Proficient", meaning: "Used repeatedly or professionally" }
+  - { level: 4, name: "Advanced",   meaning: "Could lead or teach it" }
+
+groups:
+  - { id: mechanical,    name: "Mechanical Design",        color: "#439bf7" }
+  - { id: manufacturing, name: "Manufacturing",            color: "#a8472a" }
+  - { id: simulation,    name: "Simulation & Testing",     color: "#8c56f5" }
+  - { id: practice,      name: "Professional Practice",    color: "#be459f" }
+  - { id: software,      name: "Software & AI",            color: "#21ae9b" }
+  - { id: electrical,    name: "Electrical & Electronics", color: "#d07f23" }
+
+skills:
+  # --- Mechanical Design ----------------------------------------------------
+  - name: "SolidWorks"
+    group: mechanical
+    level: 4                                # ? 4 vs 3
+    summary: "Main CAD tool across university and personal work: parametric parts, large multi-part assemblies and motion studies."
+    used_in: [reach-inverse-timing-belt-differential, reach-stacked-planetary-gear-drive, pliers-design-challenge, double-pipe-heat-exchanger]
+
+  - name: "Autodesk Inventor"
+    group: mechanical
+    level: 3                                # ? assumed to be the CAD tool at Capral
+    used_in: []
+
+  - name: "Fusion 360"
+    group: mechanical
+    level: 2                                # ?
+    used_in: []
+
+  - name: "Engineering drawings"
+    group: mechanical
+    level: 3
+    summary: "Drawings and assembly documentation for parts made by outside fabricators."
+    used_in: [capral-aluminium, warman-challenge-2024]
+
+  - name: "Gearbox & actuator design"
+    group: mechanical
+    level: 3
+    also: [electrical]
+    summary: "Compact planetary and belt-differential actuators for robot arms, designed for high torque and low backlash."
+    used_in: [reach-stacked-planetary-gear-drive, reach-inverse-timing-belt-differential, warman-challenge-2024]
+
+  - name: "GD&T & tolerance stack-ups"
+    group: mechanical
+    level: 2
+    learning: true
+    also: [manufacturing]
+    summary: "Controlling tolerances for assembly fit; building up formal GD&T and stack-up analysis on the job."
+    used_in: [reach-inverse-timing-belt-differential, capral-aluminium]
+
+  - name: "ISO fits & tolerances"
+    group: mechanical
+    level: 2                                # ?
+    used_in: []
+
+  # --- Manufacturing ----------------------------------------------------------
+  - name: "DFM / DFA"
+    group: manufacturing
+    level: 3
+    also: [mechanical]
+    summary: "Simplifying designs to control fabrication cost, ease installation and keep future maintenance practical."
+    used_in: [capral-aluminium]
+
+  - name: "Additive manufacturing (FDM)"
+    group: manufacturing
+    level: 3
+    also: [mechanical]
+    summary: "Designing for print orientation, clearances and infill. The pliers alone went through more than six tested PLA iterations."
+    used_in: [pliers-design-challenge, reach-stacked-planetary-gear-drive, reach-inverse-timing-belt-differential, double-pipe-heat-exchanger]
+
+  - name: "Workshop prototyping"
+    group: manufacturing
+    level: 3
+    summary: "Building, testing and rebuilding physical prototypes, from a wind-tunnel vehicle to a competition robot."
+    used_in: [warman-challenge-2024, wind-powered-vehicle]
+
+  - name: "Sheet metal fabrication"
+    group: manufacturing
+    level: 2                                # ?
+    used_in: []
+
+  - name: "Laser cutting"
+    group: manufacturing
+    level: 2                                # ?
+    used_in: []
+
+  - name: "BOM & component selection"
+    group: manufacturing
+    level: 2
+    summary: "Selecting motors, gearing and electronics, and keeping the bill of parts in step with the design."
+    used_in: [warman-challenge-2024]
+
+  # --- Simulation & Testing ---------------------------------------------------
+  - name: "Experimental testing & validation"
+    group: simulation
+    level: 3
+    summary: "Torque, failure-load and wind-tunnel testing, with every result fed into the next design iteration."
+    used_in: [pliers-design-challenge, reach-stacked-planetary-gear-drive, wind-powered-vehicle, double-pipe-heat-exchanger]
+
+  - name: "FEA (Inventor Nastran)"
+    group: simulation
+    level: 2                                # ?
+    also: [mechanical]
+    used_in: []
+
+  - name: "CFD (Ansys Fluent)"
+    group: simulation
+    level: 2                                # ?
+    used_in: []
+
+  - name: "SolidWorks Flow Simulation"
+    group: simulation
+    level: 2
+    summary: "Simulated and optimised helical fins for a heat exchanger: 1264 W against a 720 W baseline."
+    used_in: [double-pipe-heat-exchanger]
+
+  - name: "Topology optimisation"
+    group: simulation
+    level: 2
+    also: [mechanical, manufacturing]
+    summary: "Topology-optimised a pair of pliers for printing; the final design was 22% lighter and 82% stronger."
+    used_in: [pliers-design-challenge]
+
+  # --- Professional Practice --------------------------------------------------
+  - name: "Technical documentation"
+    group: practice
+    level: 3
+    summary: "Doxygen-documented code, design reports, and assembly documentation that fabricators build from."
+    used_in: [robotic-control-system, capral-aluminium]
+
+  - name: "Root cause analysis"
+    group: practice
+    level: 2
+    also: [simulation]
+    summary: "Traced recurring equipment failures behind downtime and scrap before designing the fix."
+    used_in: [capral-aluminium]
+
+  - name: "DFMEA / PFMEA"
+    group: practice
+    level: 2                                # ?
+    also: [manufacturing]
+    used_in: []
+
+  - name: "Supplier & manufacturer liaison"
+    group: practice
+    level: 2
+    summary: "Working with manufacturers, fitters, electricians and management from first quote to installation."
+    used_in: [capral-aluminium]
+
+  # --- Software & AI ----------------------------------------------------------
+  - name: "ROS 2"
+    group: software
+    level: 3
+    also: [electrical]
+    summary: "ROS 2 task sequencing and control for a real UR3e arm, and multi-robot mission control in simulation."
+    used_in: [wordlebot, robotic-control-system]
+
+  - name: "Python"
+    group: software
+    level: 3                                # ? 3 vs 2
+    summary: "Trained and evaluated reinforcement-learning policies with Stable-Baselines3."
+    used_in: [wordlebot]
+
+  - name: "C++"
+    group: software
+    level: 3
+    summary: "Threaded mission logic and modular controllers for simulated aerial and ground robots."
+    used_in: [robotic-control-system]
+
+  - name: "Git / GitHub"
+    group: software
+    level: 3
+    also: [practice]
+    summary: "Version control for every software project, including this site."
+    used_in: [wordlebot, robotic-control-system]
+
+  - name: "MoveIt 2"
+    group: software
+    level: 2
+    summary: "Collision-aware pick-and-place on a real UR3e with an RG2 gripper."
+    used_in: [wordlebot]
+
+  - name: "Reinforcement learning"
+    group: software
+    level: 2
+    summary: "Trained a MaskablePPO task sequencer with curriculum training and benchmarked it against a greedy baseline."
+    used_in: [wordlebot]
+
+  - name: "OpenCV"
+    group: software
+    level: 2                                # ?
+    used_in: []
+
+  - name: "PyTorch"
+    group: software
+    level: 2                                # ?
+    used_in: []
+
+  - name: "TensorFlow"
+    group: software
+    level: 1                                # ?
+    used_in: []
+
+  - name: "ROS 1"
+    group: software
+    level: 1
+    summary: "Fundamentals, before moving to ROS 2."
+    used_in: []
+
+  - name: "Learning from Demonstration"
+    group: software
+    level: 1                                # ?
+    learning: true
+    used_in: []
+
+  # --- Electrical & Electronics -----------------------------------------------
+  - name: "Arduino / Raspberry Pi"
+    group: electrical
+    level: 3                                # ?
+    also: [software]
+    used_in: []
+
+  - name: "Motor, actuator & sensor integration"
+    group: electrical
+    level: 3
+    also: [mechanical, software]
+    summary: "Integrating motors, drivers and power supplies into robots, and diagnosing them when they limit performance."
+    used_in: [warman-challenge-2024, reach-stacked-planetary-gear-drive]
+
+  - name: "Circuit design (Fritzing)"
+    group: electrical
+    level: 2
+    summary: "Wired a competition robot's full electronics from Fritzing diagrams."
+    used_in: [warman-challenge-2024]
+
+  - name: "RF & microstrip filter design (ADS)"
+    group: electrical
+    level: 2
+    summary: "Designed a 3.4-3.8 GHz microstrip bandpass filter for 5G and verified it in ADS."
+    used_in: [parallel-coupled-line-filter-5g]
+
+  - name: "Cable routing & hardware packaging"
+    group: electrical
+    level: 2
+    also: [mechanical]
+    summary: "Clean cable management and component layout inside tight robot packaging."
+    used_in: [warman-challenge-2024]

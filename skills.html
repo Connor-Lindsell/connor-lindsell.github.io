@@ -1,0 +1,32 @@
+---
+layout: wrapper
+title: Skills
+permalink: /skills/
+description: Skills across mechanical design, manufacturing, simulation, software and electronics, mapped by discipline and by proficiency level.
+---
+
+<main class="container">
+    <section class="section">
+        <div class="section-heading">
+            <span class="section-heading__kicker mono">SKILLS / MAP</span>
+            <h1 class="section-heading__title">Skills</h1>
+            <div class="dim-rule"><span>{{ site.data.skills.skills | size }} SKILLS &middot; {{ site.data.skills.groups | size }} DISCIPLINES</span></div>
+        </div>
+        <p class="skills-intro">
+            Every skill, coloured by discipline. Bigger dots are stronger skills, and dashed links show
+            skills that cross into another discipline. Click any skill to see where I've used it.
+        </p>
+        {% include skills-map.html size="page" %}
+    </section>
+
+    <section class="section" id="levels">
+        <div class="section-heading">
+            <span class="section-heading__kicker mono">02 / BY LEVEL</span>
+            <h2 class="section-heading__title">Skills by Level</h2>
+            <div class="dim-rule"></div>
+        </div>
+        {% include skills-matrix.html %}
+    </section>
+</main>
+
+{% include skill-dialog.html %}

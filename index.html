@@ -37,7 +37,8 @@ hero: true
 
     <section class="section" id="skills">
         {% include section-heading.html number="03" title="Skills" %}
-        {% include skills.html %}
+        {% include skills-map.html %}
+        <div class="section-more"><a href="/skills/">ALL SKILLS &rarr;</a></div>
     </section>
 
     <section class="section" id="experience">
@@ -51,3 +52,5 @@ hero: true
         {% include contact.html %}
     </section>
 </main>
+
+{% include skill-dialog.html all_link=true %}

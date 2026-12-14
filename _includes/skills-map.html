@@ -1,0 +1,49 @@
+{%- comment -%}
+Skills map: discipline hubs with every skill hanging off its hub, built by
+assets/js/skills-map.js. Data: _data/skills.yml.
+
+The grouped list below is what the graph is built from, and it is what
+phones (under 700px) and visitors without JavaScript see in its place. Any
+skill, in the list or the graph, opens the skill pop-up, so the page must
+also include skill-dialog.html.
+
+Param: size="page" for the taller /skills/ version. Default is the home size.
+{%- endcomment -%}
+{%- assign skills_data = site.data.skills -%}
+<div class="skills-map{% if include.size == 'page' %} skills-map--page{% endif %}" data-skills-map data-levels="{{ skills_data.levels | jsonify | escape }}">
+    <div class="skills-map__legend">
+        <ul class="skills-map__disciplines">
+            {% for group in skills_data.groups %}
+                {% assign group_count = skills_data.skills | where: "group", group.id | size %}
+                <li>
+                    <button type="button" class="skills-map__discipline" data-legend-group="{{ group.id }}" style="--c: {{ group.color }}">
+                        <span class="skill-dot" aria-hidden="true"></span>{{ group.name }}
+                        <span class="skills-map__count">{{ group_count }}</span>
+                    </button>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="skills-map__key" aria-hidden="true">
+            {% for level in skills_data.levels %}
+                <span class="skills-map__key-item"><span class="skills-map__key-dot" data-level="{{ level.level }}"></span>{{ level.name }}</span>
+            {% endfor %}
+            <span class="skills-map__key-item"><span class="skills-map__key-dot is-learning" data-level="3"></span>Currently learning</span>
+        </div>
+    </div>
+
+    <div class="skills-map__stage" data-skills-stage></div>
+
+    <div class="skills-map__list" data-skills-list>
+        {% for group in skills_data.groups %}
+            {% assign group_skills = skills_data.skills | where: "group", group.id | sort: "level" | reverse %}
+            <div class="skills-map__group" data-group-id="{{ group.id }}" data-group-name="{{ group.name | escape }}" data-color="{{ group.color }}" style="--c: {{ group.color }}">
+                <h3 class="skills-map__group-title">{{ group.name }}</h3>
+                <ul class="skills-map__chips">
+                    {% for skill in group_skills %}
+                        <li>{% include skill-chip.html skill=skill %}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
+</div>

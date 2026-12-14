@@ -34,10 +34,31 @@ Then open <http://localhost:4000>. Jekyll watches the source and rebuilds on sav
 | `profile_image` | Path to the profile photo used on `/about/`. |
 | `resume-url` | External link (e.g. Google Drive) or a path to a PDF under `assets/resume/`. Used by the "View Resume" button. |
 | `external-links` | Social/profile icon slugs (`linkedin`, `github`, `stackoverflow`, `medium`, `x-twitter`, `threads`, `instragram`, `youtube`, `discord`, `bluesky`). Enter only the **username/slug**, not the full URL. **Any entry left blank has its icon hidden** — only platforms with a value show up in the hero. |
-| `skills` | List of `{ category, tools: [...] }` blocks rendered as the skills section. Indentation must be exact (2 spaces per nesting level) or the YAML won't parse. |
 | `formspree-key` | Powers the contact form. Create a form at [formspree.io](https://formspree.io/), then paste the **8-character form id** (the part after `/f/` in your form's endpoint URL) in place of `YOUR_FORM_ID`. Until this is set, the contact form has nowhere to submit to. |
 
 Build-related keys below the `#### Build settings` divider (`collections`, `markdown`, `kramdown`, `plugins`, `include`) generally shouldn't need to change.
+
+## Skills (`_data/skills.yml`)
+
+One file drives three things:
+
+- the skills map in the home page's Skills section
+- the `/skills/` page, which has a larger copy of the map and a matrix of skills by discipline and level
+- the pop-up that opens when a visitor clicks any skill
+
+The header comment in the file documents every field. The short version:
+
+| Key | Notes |
+|---|---|
+| `levels` | The four proficiency levels and what each means. Shown in the legend, the matrix columns and every pop-up. |
+| `groups` | The six discipline colours, in the order their hubs sit around the map. The colours were validated as a set for colour-blind readability. Re-check the whole set if you change one. |
+| `skills[].name` | The label shown everywhere. Also the skill's id once slugified, so keep names unique. |
+| `skills[].group` / `level` | Primary discipline (sets the colour) and level 1–4 (sets dot size and matrix column). |
+| `skills[].learning` | `true` draws the skill hollow/dashed as "currently learning". |
+| `skills[].also` | Extra disciplines. Adds dashed links on the map, so the skill sits between hubs. |
+| `skills[].summary` / `used_in` | The pop-up's one-liner and its links. `used_in` takes project folder names (`wordlebot`) or experience page names (`capral-aluminium`); unknown names are skipped. |
+
+On phones (under 700px) the map is replaced by the same skills as a colour-coded list, and the matrix becomes one block per discipline. The map's layout comes from a seeded simulation (`assets/js/skills-map.js`), so it looks the same on every visit.
 
 ## Adding a project
 
@@ -156,7 +177,7 @@ Tokens live at the top of `css/styles.css` (`:root`), pure CSS, no Liquid/build 
 
 - `_includes/section-heading.html` — takes `number` (e.g. `"01"`) and `title`, and an optional `label`; renders a mono kicker + heading + a `.dim-rule` divider.
 - `.dim-rule` — the horizontal "dimension line" divider (CSS-drawn, no image), optionally with a centered label.
-- `.chip` — small mono-font pill used for skills tags.
+- `.chip` — small mono-font pill used for project skill tags. (The skills map, matrix and pop-up use `.skill-chip` and friends — see section 9 of `styles.css`.)
 - `.btn` / `.btn--solid` — outline and filled button styles.
 
 **Scroll reveal:** add the `reveal` class to an element and it fades/slides in as it enters the viewport, implemented with pure CSS `animation-timeline: view()` (no JS/IntersectionObserver). It's scoped inside `@media (prefers-reduced-motion: no-preference)`, so it's automatically inert for users who prefer reduced motion, and degrades gracefully (element just renders normally) in browsers without scroll-driven-animation support.
