@@ -1,0 +1,8 @@
+{%- comment -%}
+One skill as a button. Used by the skills-map list and the skills matrix.
+Clicking it opens the skill pop-up (skill-dialog.html); the map script also
+reads these attributes to build the graph. Colour comes from the --c set on
+the surrounding discipline element.
+Param: skill (an entry from _data/skills.yml).
+{%- endcomment -%}
+<button type="button" class="skill-chip{% if include.skill.learning %} is-learning{% endif %}" data-skill-id="{{ include.skill.name | slugify }}" data-group="{{ include.skill.group }}" data-level="{{ include.skill.level }}" data-also="{{ include.skill.also | join: ' ' }}"{% if include.skill.learning %} data-learning{% endif %}>{{ include.skill.name }}</button>

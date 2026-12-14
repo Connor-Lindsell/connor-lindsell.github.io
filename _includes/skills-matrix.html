@@ -1,0 +1,48 @@
+{%- comment -%}
+Skills matrix: disciplines down the side, levels across the top (strongest
+first). Plain HTML table, so it needs no JavaScript; the script only adds the
+row/column highlight. Under 700px each discipline becomes its own block with
+skills grouped under level labels. Data: _data/skills.yml.
+{%- endcomment -%}
+{%- assign skills_data = site.data.skills -%}
+{%- assign levels_desc = skills_data.levels | reverse -%}
+<table class="skills-matrix" data-skills-matrix>
+    <caption class="visually-hidden">Skills by discipline and proficiency level, strongest first</caption>
+    <thead>
+        <tr>
+            <td class="skills-matrix__corner"><span aria-hidden="true">&larr; stronger</span></td>
+            {% for level in levels_desc %}
+                <th scope="col" data-level="{{ level.level }}">
+                    <span class="skills-matrix__level">{{ level.name }}</span>
+                    <span class="skills-matrix__meaning">{{ level.meaning }}</span>
+                </th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for group in skills_data.groups %}
+            {% assign group_skills = skills_data.skills | where: "group", group.id %}
+            <tr style="--c: {{ group.color }}">
+                <th scope="row">
+                    <span>{{ group.name }}</span>
+                    <span class="skills-matrix__count">{{ group_skills.size }}</span>
+                </th>
+                {% for level in levels_desc %}
+                    {% assign here = group_skills | where: "level", level.level %}
+                    <td data-level="{{ level.level }}"{% if here.size == 0 %} class="is-empty"{% endif %}>
+                        <span class="skills-matrix__cell-label" aria-hidden="true">{{ level.name }}</span>
+                        {% if here.size > 0 %}
+                            <ul>
+                                {% for skill in here %}
+                                    <li>{% include skill-chip.html skill=skill %}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <span class="skills-matrix__empty" aria-hidden="true">&middot;</span>
+                        {% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
